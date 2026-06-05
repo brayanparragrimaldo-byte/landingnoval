@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poseidonia Residences by Aston · NEXPAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-noche:#0E1C4F;
+  --azul-medio:#1A2E7A;
+  --arena-dorada:#B8A591;
+  --crema:#F3EFE8;
+  --arena-claro:#D9CFC4;
+  --gold-bright:#CDBBA4;
+  --ink:#0E1C4F;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  font-weight:300;
+  background:var(--azul-noche);
+  color:var(--crema);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- type helpers ---------- */
+.serif{font-family:var(--serif)}
+.label{
+  font-family:var(--mono);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.32em;
+  font-size:11px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--arena-dorada);
+  display:inline-flex;
+  align-items:center;
+  gap:.9em;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--arena-dorada);opacity:.7}
+.section{padding:clamp(72px,9vw,140px) 24px;position:relative}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.lead{font-size:clamp(16px,1.3vw,18px);line-height:1.7;font-weight:300}
+
+h2.title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(38px,5.6vw,76px);
+  line-height:1.02;
+  letter-spacing:-.014em;
+}
+h2.title em{font-style:italic;color:var(--arena-dorada)}
+
+/* ---------- logo ---------- */
+.nxp-mark{display:inline-block;color:var(--arena-dorada);line-height:0}
+.nxp-mark svg{height:100%;width:auto;display:block}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  padding:16px 26px;
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:all .45s var(--ease);
+  background:none;
+  color:inherit;
+}
+.btn .arr{transition:transform .45s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn-gold{background:var(--arena-dorada);color:var(--azul-noche);border-color:var(--arena-dorada)}
+.btn-gold:hover{background:var(--gold-bright);border-color:var(--gold-bright)}
+.btn-ghost{border-color:rgba(243,239,232,.4);color:var(--crema)}
+.btn-ghost:hover{border-color:var(--crema);background:rgba(243,239,232,.06)}
+.btn-ghost-dark{border-color:rgba(14,28,79,.35);color:var(--azul-noche)}
+.btn-ghost-dark:hover{border-color:var(--azul-noche);background:rgba(14,28,79,.05)}
+
+/* ---------- nav ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background .5s var(--ease),border-color .5s var(--ease),padding .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(14,28,79,.85);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom-color:rgba(184,165,145,.22);
+}
+.nav{
+  max-width:1400px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 30px;
+}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-brand .nxp-mark{height:42px}
+.nav-brand .wordmark{display:flex;flex-direction:column;line-height:1.1}
+.nav-brand .wordmark b{font-family:var(--mono);font-weight:500;letter-spacing:.36em;font-size:13px;color:var(--crema)}
+.nav-brand .wordmark span{font-family:var(--mono);font-size:8px;letter-spacing:.26em;color:var(--arena-dorada);opacity:.85}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(243,239,232,.78);transition:color .3s;position:relative;padding:4px 0;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--arena-dorada);transition:width .4s var(--ease)}
+.nav-links a:hover{color:var(--crema)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--arena-dorada);color:var(--arena-dorada);padding:11px 18px;transition:all .4s var(--ease)}
+.nav-cta:hover{background:var(--arena-dorada);color:var(--azul-noche)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.nav-toggle span{width:26px;height:1.5px;background:var(--crema);transition:.3s}
+.mobile-menu{
+  position:fixed;inset:0;z-index:55;background:rgba(14,28,79,.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--serif);font-size:32px;color:var(--crema)}
+.mobile-menu a em{color:var(--arena-dorada);font-style:italic}
+
+/* ---------- hero ---------- */
+.hero{height:100svh;min-height:700px;position:relative;display:flex;align-items:flex-end;overflow:hidden;padding-top:clamp(120px,16vh,180px)}
+.hero-bg{position:absolute;inset:-8% 0 -8% 0;z-index:0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-scrim{position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(180deg,rgba(14,28,79,.55) 0%,rgba(14,28,79,.1) 32%,rgba(14,28,79,.35) 62%,rgba(14,28,79,.92) 100%),
+    linear-gradient(90deg,rgba(14,28,79,.5) 0%,rgba(14,28,79,0) 55%);
+}
+.hero-top{position:absolute;top:96px;left:0;right:0;z-index:3;display:flex;justify-content:space-between;
+  max-width:1400px;margin:0 auto;padding:0 30px;pointer-events:none}
+.hero-top .label{color:rgba(243,239,232,.82)}
+.hero-top .phase{color:var(--arena-dorada)}
+.hero-inner{position:relative;z-index:3;max-width:1400px;margin:0 auto;padding:0 30px 8vh;width:100%}
+.hero h1{
+  font-family:var(--serif);font-weight:500;color:var(--crema);
+  font-size:clamp(50px,8.4vw,116px);line-height:.98;letter-spacing:-.02em;
+  max-width:16ch;text-wrap:balance;
+}
+.hero h1 em{font-style:italic;color:#E9E0D4}
+.hero p.sub{margin-top:26px;max-width:46ch;font-size:clamp(16px,1.45vw,19px);color:rgba(243,239,232,.9);font-weight:300}
+.hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-scroll .gline{width:1px;height:54px;background:linear-gradient(180deg,transparent,var(--arena-dorada));position:relative;overflow:hidden}
+.hero-scroll .gline::after{content:"";position:absolute;top:-30%;left:0;width:100%;height:30%;background:var(--crema);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{0%{top:-30%}60%,100%{top:120%}}
+.hero-scroll .label{font-size:9px;color:rgba(243,239,232,.6)}
+
+/* hero entrance */
+.hero .anim{opacity:0;transform:translateY(26px);animation:heroUp 1s var(--ease) forwards}
+.hero .a1{animation-delay:.15s}.hero .a2{animation-delay:.35s}.hero .a3{animation-delay:.55s}.hero .a4{animation-delay:.75s}
+@keyframes heroUp{to{opacity:1;transform:none}}
+
+/* ---------- numbers (clean band, flows from hero) ---------- */
+.numbers{background:linear-gradient(180deg,var(--azul-noche) 0%,var(--azul-medio) 100%);padding:clamp(44px,5vw,68px) 24px}
+.num-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.num-cell{padding:14px 24px;text-align:center;border-right:1px solid rgba(184,165,145,.2)}
+.num-cell:last-child{border-right:0}
+.num-cell .big{font-family:var(--serif);font-weight:500;color:var(--arena-dorada);font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.01em}
+.num-cell .big .u{font-size:.5em;vertical-align:.06em;margin-left:.04em}
+.num-cell .cap{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,239,232,.72);line-height:1.5}
+.num-cell .cap-note{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--arena-dorada);opacity:.75;display:block;margin-top:4px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}.reveal.d4{transition-delay:.48s}
+
+/* ---------- qué es ---------- */
+.quees{background:var(--azul-noche)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.quees .figure{margin-right:calc(50% - 50vw);min-height:clamp(460px,62vh,660px);align-self:stretch}
+.quees .lead{color:rgba(243,239,232,.82);margin-top:24px}
+.quees .lead+.lead{margin-top:18px}
+.bigquote{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.16;letter-spacing:-.01em;margin-top:34px;color:var(--crema);text-wrap:balance}
+.bigquote em{font-style:italic;color:var(--arena-dorada)}
+.figure{position:relative;overflow:hidden}
+.figure img{width:100%;height:100%;min-height:420px;object-fit:cover;transition:transform 1.6s var(--ease)}
+.figure:hover img{transform:scale(1.04)}
+.figure .ftag{position:absolute;left:0;bottom:0;background:var(--azul-noche);color:var(--arena-dorada);font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:12px 18px}
+.minihr{height:1px;background:rgba(184,165,145,.3);margin:30px 0;max-width:80px}
+.own-block{display:flex;flex-direction:column;gap:16px;margin-top:28px;margin-bottom:4px}
+.own-item{display:flex;align-items:flex-start;gap:14px;background:rgba(184,165,145,.1);border:1px solid rgba(184,165,145,.22);padding:18px 20px}
+.own-item svg{color:var(--arena-dorada);flex-shrink:0;margin-top:3px}
+.own-item b{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema);display:block;margin-bottom:5px}
+.own-item span{font-size:13.5px;color:rgba(243,239,232,.7);font-weight:300;line-height:1.55}
+.factrow{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.factrow .f b{font-family:var(--serif);font-size:30px;color:var(--arena-dorada);font-weight:500;display:block;line-height:1}
+.factrow .f span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,239,232,.6)}
+
+/* ---------- calculadora ---------- */
+.calc{background:linear-gradient(180deg,#F7F3ED 0%,var(--crema) 40%);color:var(--azul-noche)}
+.calc .eyebrow{color:#9c8467}
+.calc .eyebrow::before{background:#9c8467}
+.calc h2.title{color:var(--azul-noche)}
+.calc h2.title em{color:#9c8467}
+.calc-panel{margin-top:46px;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,64px);align-items:start}
+.toggle-col .tlabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9c8467;margin-bottom:18px}
+.toggles{display:flex;flex-direction:column;gap:12px}
+.tg{
+  text-align:left;background:#fff;border:1px solid var(--arena-claro);padding:20px 22px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;transition:all .4s var(--ease);
+}
+.tg:hover{border-color:var(--arena-dorada)}
+.tg.active{background:var(--azul-noche);border-color:var(--azul-noche)}
+.tg .tname{font-family:var(--serif);font-size:24px;font-weight:500}
+.tg .tprice{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#9c8467}
+.tg.active .tname,.tg.active .tprice{color:var(--crema)}
+.tg.active .tprice{color:var(--arena-dorada)}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.oc{background:#fff;border:1px solid var(--arena-claro);padding:26px 24px}
+.oc .ocl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9c8467}
+.oc .ocv{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.05;margin-top:12px;letter-spacing:-.01em;color:var(--azul-noche)}
+.oc.hl{background:var(--azul-noche)}
+.oc.hl .ocl{color:var(--arena-dorada)}
+.oc.hl .ocv{color:var(--crema)}
+.oc .ocsub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#9c8467;margin-top:6px;text-transform:uppercase}
+.oc.hl .ocsub{color:rgba(184,165,145,.7)}
+.calc-conservative-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(14,28,79,.08);border:1px solid rgba(14,28,79,.18);padding:8px 14px;margin-bottom:18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b5a45}
+.calc-conservative-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#9c8467;flex-shrink:0}
+.calc-foot{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#9c8467;line-height:1.7;max-width:60ch}
+
+/* --- locked cells --- */
+.oc-locked{position:relative;overflow:hidden}
+.lock-blur{filter:blur(7px);user-select:none;pointer-events:none;transition:filter .7s var(--ease)}
+.oc-locked.unlocked .lock-blur{filter:none}
+.lock-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(247,243,237,.55);backdrop-filter:blur(2px);transition:opacity .5s var(--ease)}
+.oc-locked.unlocked .lock-icon{opacity:0;pointer-events:none}
+.lock-icon svg{color:#9c8467}
+
+/* --- gate form --- */
+.calc-gate{margin-top:20px;background:#fff;border:1px solid var(--arena-claro);padding:28px 26px}
+.gate-text{font-family:var(--sans);font-size:14px;color:rgba(14,28,79,.72);margin-bottom:18px;line-height:1.6;font-weight:300}
+.gate-form{display:flex;flex-direction:column;gap:12px}
+.gate-phone{display:flex;align-items:center;gap:0;border:1px solid var(--arena-claro);background:#fff;transition:border-color .3s}
+.gate-phone:focus-within{border-color:var(--azul-noche)}
+.gate-flag{padding:0 12px;font-size:18px;line-height:1;background:#fff}
+.gate-phone .gate-input{border:none!important;flex:1}
+.gate-input{font-family:var(--sans);font-size:14px;font-weight:300;color:var(--azul-noche);padding:13px 16px;border:1px solid var(--arena-claro);background:#fff;outline:none;width:100%;transition:border-color .3s}
+.gate-input:focus{border-color:var(--azul-noche)}
+.gate-input::placeholder{color:#bbb}
+.gate-btn{width:100%;justify-content:center;margin-top:4px}
+
+/* --- post-reveal --- */
+.calc-revealed{margin-top:20px}
+.revealed-cta{margin-top:16px;background:var(--azul-noche);padding:24px 26px}
+.revealed-msg{font-family:var(--sans);font-size:14px;color:rgba(243,239,232,.78);line-height:1.6;font-weight:300;margin-bottom:18px}
+.revealed-cta .btn{width:100%;justify-content:center}
+
+@media(max-width:600px){
+  .calc-gate{padding:22px 18px}
+  .revealed-cta{padding:20px 18px}
+}
+
+/* ---------- amenidades ---------- */
+.amen{background:radial-gradient(130% 100% at 82% 0%,var(--azul-medio),var(--azul-noche) 58%)}
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px;align-items:stretch}
+.acard{
+  border:1px solid rgba(184,165,145,.22);padding:38px 34px;position:relative;overflow:hidden;
+  transition:transform .5s var(--ease),border-color .5s var(--ease),background .5s var(--ease);
+  background:linear-gradient(180deg,rgba(26,46,122,.18),rgba(14,28,79,0));
+}
+.acard:hover{transform:translateY(-8px);border-color:var(--arena-dorada);box-shadow:0 24px 60px -30px rgba(184,165,145,.5)}
+.acard .icn{color:var(--arena-dorada);margin-bottom:24px}
+.acard .icn svg{width:34px;height:34px}
+.acard h3{font-family:var(--serif);font-weight:500;font-size:27px;letter-spacing:-.01em}
+.acard p{margin-top:10px;font-size:14.5px;color:rgba(243,239,232,.66);font-weight:300}
+.acard .anum{position:absolute;top:24px;right:28px;font-family:var(--mono);font-size:11px;color:rgba(184,165,145,.5);letter-spacing:.1em}
+
+/* ---------- por qué ahora ---------- */
+.ahora{background:linear-gradient(180deg,#C7B49D 0%,var(--arena-dorada) 26%);color:var(--azul-noche)}
+.ahora .eyebrow{color:var(--azul-noche)}
+.ahora .eyebrow::before{background:var(--azul-noche)}
+.ahora h2.title{color:var(--azul-noche);max-width:18ch}
+.ahora h2.title em{color:var(--azul-medio)}
+.phasebar{margin-top:56px}
+.phase-track{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pstep{position:relative}
+.pstep .bar{height:5px;background:rgba(14,28,79,.18);overflow:hidden;position:relative}
+.pstep .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--azul-noche);transition:width 1.4s var(--ease)}
+.pstep.done .bar i{width:100%}
+.pstep.live .bar i{width:62%;background:var(--azul-medio)}
+.pstep .pmeta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.pstep .pname{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.pstep .pstat{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(14,28,79,.6)}
+.pstep.live .pstat{color:var(--azul-medio);font-weight:500}
+.pstep .pdesc{font-family:var(--serif);font-size:21px;margin-top:6px;line-height:1.2}
+.pstep.live .pdesc{font-weight:600}
+.ahora-cta{margin-top:50px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ahora-cta .urg{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(14,28,79,.7)}
+
+/* ---------- confiar ---------- */
+.confiar{background:var(--crema);color:var(--azul-noche)}
+.confiar .eyebrow{color:#8a7257}
+.confiar .eyebrow::before{background:#8a7257}
+.confiar h2.title{color:var(--azul-noche)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.tcard{background:#fff;padding:34px 28px;border:1px solid var(--arena-claro);border-top:2px solid var(--arena-dorada);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(14,28,79,.4)}
+.tcard .tkpi{font-family:var(--serif);font-weight:500;font-size:46px;line-height:1;color:var(--azul-noche);letter-spacing:-.01em}
+.tcard h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7257;margin-top:16px}
+.tcard p{font-size:14px;margin-top:12px;color:rgba(14,28,79,.72);font-weight:300}
+
+/* ---------- faq ---------- */
+.faq{background:var(--crema);color:var(--azul-noche);border-top:1px solid var(--arena-claro)}
+.faq .eyebrow{color:#9c8467}
+.faq .eyebrow::before{background:#9c8467}
+.faq h2.title{color:var(--azul-noche)}
+.faq-list{margin-top:44px;max-width:900px}
+.faq-item{border-top:1px solid var(--arena-claro)}
+.faq-item:last-child{border-bottom:1px solid var(--arena-claro)}
+.faq-q{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.faq-q .qt{font-family:var(--serif);font-size:clamp(21px,2.2vw,28px);font-weight:500;color:var(--azul-noche);letter-spacing:-.01em}
+.faq-q .qi{flex:0 0 auto;width:30px;height:30px;position:relative}
+.faq-q .qi::before,.faq-q .qi::after{content:"";position:absolute;background:var(--arena-dorada);transition:transform .4s var(--ease)}
+.faq-q .qi::before{left:50%;top:4px;bottom:4px;width:1.5px;transform:translateX(-50%)}
+.faq-q .qi::after{top:50%;left:4px;right:4px;height:1.5px;transform:translateY(-50%)}
+.faq-item.open .qi::before{transform:translateX(-50%) scaleY(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.faq-a p{padding:0 0 30px;max-width:70ch;color:rgba(14,28,79,.74);font-weight:300;font-size:15.5px}
+
+/* ---------- cierre ---------- */
+.cierre{background:radial-gradient(120% 120% at 50% 0%,var(--azul-medio),var(--azul-noche) 62%);text-align:center;position:relative;overflow:hidden}
+.cierre .ring{position:absolute;width:760px;height:760px;border:1px solid rgba(184,165,145,.14);border-radius:50%;top:-340px;left:50%;transform:translateX(-50%)}
+.cierre .ring.r2{width:1100px;height:1100px;top:-510px;border-color:rgba(184,165,145,.07)}
+.cierre .nxp-mark{height:84px;margin:0 auto 30px}
+.cierre h2.title{margin:0 auto;max-width:18ch}
+.cierre h2.title em{color:var(--arena-dorada)}
+.cierre p.sub{margin:24px auto 0;max-width:42ch;color:rgba(243,239,232,.82);font-size:17px}
+.cierre-cta{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+footer{background:var(--azul-noche);border-top:1px solid rgba(184,165,145,.18);padding:54px 30px 40px}
+.foot-wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.foot-brand{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--crema)}
+.foot-sub{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--arena-dorada)}
+.socials{display:flex;gap:14px}
+.socials a{width:38px;height:38px;border:1px solid rgba(184,165,145,.35);display:flex;align-items:center;justify-content:center;color:var(--arena-dorada);transition:all .4s var(--ease)}
+.socials a:hover{background:var(--arena-dorada);color:var(--azul-noche)}
+.socials a svg{width:16px;height:16px}
+.legal{font-size:11px;color:rgba(243,239,232,.42);max-width:680px;line-height:1.7;font-weight:300}
+
+/* ---------- whatsapp float ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:60px;border-radius:50%;background:#1FAE54;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px -10px rgba(31,174,84,.7);transition:transform .4s var(--ease);animation:waPulse 2.8s ease-in-out infinite}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+@keyframes waPulse{0%,100%{box-shadow:0 14px 36px -10px rgba(31,174,84,.6)}50%{box-shadow:0 14px 30px -6px rgba(31,174,84,.85)}}
+
+/* ---------- parallax band ---------- */
+.band{position:relative;height:clamp(440px,64vh,620px);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.band-bg{position:absolute;inset:-12% 0;z-index:0;will-change:transform}
+.band-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.band-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,28,79,.62),rgba(14,28,79,.42) 45%,rgba(14,28,79,.78))}
+.band-inner{position:relative;z-index:2;padding:0 24px}
+.band-inner .eyebrow{color:var(--arena-dorada);justify-content:center}
+.band-q{font-family:var(--serif);font-weight:500;color:var(--crema);font-size:clamp(30px,4.4vw,60px);line-height:1.06;letter-spacing:-.014em;margin-top:22px;text-wrap:balance}
+.band-q em{font-style:italic;color:var(--arena-dorada)}
+
+/* ---------- experiencia gallery ---------- */
+.gallery{background:linear-gradient(180deg,var(--crema) 0%,#EFE9DF 100%);color:var(--azul-noche)}
+.gallery .eyebrow{color:#9c8467}
+.gallery .eyebrow::before{background:#9c8467}
+.gallery h2.title{color:var(--azul-noche)}
+.gallery h2.title em{color:#9c8467}
+.gallery .intro{color:rgba(14,28,79,.7);max-width:54ch;margin-top:20px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.gal{position:relative;overflow:hidden;aspect-ratio:3/4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ease)}
+.gal:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 24px 22px;background:linear-gradient(180deg,transparent,rgba(14,28,79,.86));color:var(--crema)}
+.gal figcaption b{font-family:var(--serif);font-weight:500;font-size:25px;display:block;letter-spacing:-.01em}
+.gal figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--arena-dorada);display:block;margin-top:6px}
+
+/* ---------- mobile sticky CTA bar ---------- */
+.mcta{
+  position:fixed;left:0;right:0;bottom:0;z-index:75;display:none;
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  background:rgba(14,28,79,.92);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-top:1px solid rgba(184,165,145,.3);
+  transform:translateY(120%);transition:transform .5s var(--ease);
+}
+.mcta.show{transform:none}
+.mcta a{display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;
+  background:var(--arena-dorada);color:var(--azul-noche);
+  font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  padding:15px;min-height:50px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+  .num-grid{grid-template-columns:repeat(2,1fr)}
+  .num-cell{border-right:0;border-bottom:1px solid rgba(184,165,145,.18);padding:24px}
+  .num-cell:nth-child(odd){border-right:1px solid rgba(184,165,145,.18)}
+  .num-cell:last-child{grid-column:1/-1}
+  .split{grid-template-columns:1fr}
+  .quees .figure{margin-right:0;min-height:340px}
+  .figure img{min-height:340px}
+  .calc-panel{grid-template-columns:1fr}
+  .amen-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .phase-track{grid-template-columns:1fr}
+  .gal-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;
+    scroll-padding-left:20px;margin-right:calc(50% - 50vw);padding-right:20vw}
+  .gal{flex:0 0 80%;scroll-snap-align:start;aspect-ratio:3/4}
+}
+@media(max-width:600px){
+  .section{padding:60px 20px}
+  .nav{padding:15px 20px}
+  .nav-brand .nxp-mark{height:36px}
+  .nav-brand .wordmark b{font-size:12px;letter-spacing:.3em}
+  .nav-brand .wordmark span{font-size:7px}
+  .mcta{display:block}
+  .wa{width:54px;height:54px;right:16px;bottom:84px}
+  .wa svg{width:27px;height:27px}
+
+  /* hero */
+  .hero{min-height:720px;padding-top:80px}
+  .hero-top{top:72px;padding:0 20px}
+  .hero-top .label{font-size:9px;letter-spacing:.22em}
+  .hero-top .label:first-child{max-width:60%}
+  .hero-inner{padding:0 20px 10vh}
+  .hero h1{font-size:clamp(36px,10vw,52px);line-height:1.04}
+  .hero p.sub{font-size:15px;margin-top:18px;max-width:38ch}
+  .hero-cta{margin-top:26px;gap:12px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-scroll{display:none}
+
+  /* numbers */
+  .num-grid{grid-template-columns:1fr 1fr}
+  .num-cell{padding:22px 14px}
+  .num-cell .big{font-size:clamp(34px,11vw,46px)}
+  .num-cell .cap{font-size:9px;margin-top:10px;letter-spacing:.16em}
+
+  /* titles + text */
+  h2.title{font-size:clamp(34px,9.5vw,46px)}
+  .lead{font-size:15.5px}
+  .bigquote{font-size:24px;margin-top:26px}
+  .factrow{gap:24px;margin-top:24px}
+  .factrow .f b{font-size:26px}
+
+  /* calc */
+  .out-grid{grid-template-columns:1fr;gap:12px}
+  .oc{padding:22px 20px}
+  .oc .ocv{font-size:clamp(30px,9vw,40px)}
+  .tg{padding:18px 20px}
+  .tg .tname{font-size:21px}
+  .calc-foot{margin-top:20px}
+
+  /* amenities */
+  .amen-grid{grid-template-columns:1fr;gap:12px;margin-top:38px}
+  .acard{padding:30px 26px}
+  .acard h3{font-size:24px}
+  .acard .icn{margin-bottom:18px}
+
+  /* band */
+  .band{height:clamp(340px,52vh,420px)}
+
+  /* gallery */
+  .gal figcaption b{font-size:22px}
+
+  /* por que ahora */
+  .ahora-cta{margin-top:38px;gap:18px}
+  .ahora-cta .btn{width:100%;justify-content:center}
+  .phase-track{gap:22px}
+
+  /* trust */
+  .trust-grid{grid-template-columns:1fr;gap:12px;margin-top:38px}
+  .tcard{padding:30px 26px}
+  .tcard .tkpi{font-size:40px}
+
+  /* faq */
+  .faq-list{margin-top:36px}
+  .faq-q{padding:24px 0;gap:18px}
+  .faq-q .qt{font-size:20px}
+
+  /* cierre */
+  .cierre p.sub{font-size:15.5px;margin-top:20px}
+  .cierre-cta{margin-top:32px;gap:12px}
+  .cierre-cta .btn{width:100%;justify-content:center}
+  .cierre .nxp-mark{height:68px}
+
+  /* footer */
+  footer{padding:46px 22px 36px}
+}
+@media(max-width:380px){
+  .section{padding:52px 18px}
+  .hero h1{font-size:clamp(36px,11.5vw,48px)}
+  .num-cell .big{font-size:clamp(30px,10vw,40px)}
+  .hero-top .label:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  .reveal,.hero .anim{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="hdr">
+  <nav class="nav">
+    <a href="#top" class="nav-brand">
+      <span class="nxp-mark" data-logo></span>
+      <span class="wordmark"><b>NEXPAR</b><span>Boutique Real Estate</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#inversion">La Inversión</a>
+      <a href="#amenidades">Amenidades</a>
+      <a href="#confianza">Respaldo</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/+10000000000" target="_blank" rel="noopener">Ver plan de inversión</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inversion">La Inversión</a>
+  <a href="#amenidades">Amenidades</a>
+  <a href="#confianza">Respaldo</a>
+  <a href="#faq">FAQ</a>
+  <a href="https://wa.me/+10000000000"><em>Ver plan de inversión →</em></a>
+</div>
+
+<!-- ============ 01 · HERO ============ -->
+<section class="hero" id="top" data-screen-label="01 Hero">
+  <div class="hero-bg" id="heroBg"><img src="images/canal-pool.jpg" alt="Piscina canal de Poseidonia Residences al atardecer"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-top">
+    <span class="label">Poseidonia Residences · by Aston</span>
+    <span class="label phase">Fase 3 · Inventario limitado</span>
+  </div>
+  <div class="hero-inner">
+    <h1 class="anim a1">Tu capital en dólares,<br><em>trabajando 24/7.</em></h1>
+    <p class="sub anim a2">Condo-hotel de lujo en Cana Bay, Punta Cana. Gestionado por Aston, operador de +350 propiedades en 35 países. Retorno anual en dólares desde 6% en escenario conservador. Amueblado, equipado y listo para generar ingresos desde el primer día.</p>
+    <div class="hero-cta anim a3">
+      <a class="btn btn-gold" href="https://wa.me/+10000000000" target="_blank" rel="noopener">Ver mi plan de inversión <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="#inversion">Cómo funciona</a>
+    </div>
+  </div>
+  <div class="hero-scroll anim a4">
+    <div class="gline"></div>
+    <span class="label">Scroll</span>
+  </div>
+</section>
+
+<!-- ============ 02 · THE NUMBERS ============ -->
+<section class="section numbers" id="numbers" data-screen-label="02 Numbers">
+  <div class="wrap">
+    <div class="num-grid">
+      <div class="num-cell">
+        <div class="big" data-count="6" data-suffix="%">0</div>
+        <div class="cap">ROI anual · en dólares<span class="cap-note">Escenario conservador</span></div>
+      </div>
+      <div class="num-cell">
+        <div class="big" data-prefix="$" data-count="179" data-suffix="K">0</div>
+        <div class="cap">Precio de entrada<span class="cap-note">Fase 3 · 1 Hab · USD</span></div>
+      </div>
+      <div class="num-cell">
+        <div class="big" data-count="830" data-suffix="m">0</div>
+        <div class="cap">Piscina icónica<span class="cap-note">La más larga de Punta Cana</span></div>
+      </div>
+      <div class="num-cell">
+        <div class="big" data-count="350" data-suffix="+">0</div>
+        <div class="cap">Hoteles Aston<span class="cap-note">En 35+ países · operador internacional</span></div>
+      </div>
+      <div class="num-cell">
+        <div class="big" data-prefix="$" data-count="500" data-suffix="M">0</div>
+        <div class="cap">Inversión en la zona<span class="cap-note">Moon Palace · Cana Bay</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · QUÉ ES POSEIDONIA ============ -->
+<section class="section quees" id="inversion" data-screen-label="03 Que es">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow reveal">Cómo funciona la inversión</span>
+      <h2 class="title reveal d1" style="margin-top:22px">Un activo que<br>genera ingresos<br><em>sin que lo gestiones.</em></h2>
+      <p class="lead reveal d2">Poseidonia Residences es un condo-hotel de lujo dentro de Cana Bay, el mismo complejo donde opera el Hard Rock Hotel, el todo-incluido número uno en ocupación de Punta Cana. Compras una residencia completamente amueblada y Aston la incorpora al programa hotelero.</p>
+      <p class="lead reveal d2">Cuando no la usas, Aston la alquila a huéspedes internacionales y tú recibes tu participación en los ingresos. Gestión, mantenimiento y operación: todo corre por cuenta de la cadena. Tú solo cobras.</p>
+      <div class="own-block reveal d2">
+        <div class="own-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" width="20" height="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div><b>Tu propiedad, 100%</b><span>Escritura a tu nombre desde el día uno. No es un tiempo compartido ni una acción de un fondo.</span></div>
+        </div>
+        <div class="own-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" width="20" height="20"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <div><b>Desarrollado por Noval Properties</b><span>Más de 500 unidades entregadas en Cana Bay. El mismo desarrollador, el mismo complejo, historial probado.</span></div>
+        </div>
+      </div>
+      <div class="bigquote reveal d3">"La única forma de tener un apartamento en Punta Cana que <em>se administra solo</em> y genera retorno en dólares."</div>
+      <div class="factrow reveal d3">
+        <div class="f"><b>1.319</b><span>Unidades</span></div>
+        <div class="f"><b>15</b><span>Edificios</span></div>
+        <div class="f"><b>100%</b><span>Todo incluido</span></div>
+      </div>
+    </div>
+    <figure class="figure par-img reveal d2">
+      <img src="images/temple-pool.jpg" alt="Templo grecorromano y piscina de Poseidonia Residences">
+      <figcaption class="ftag">Cana Bay · Punta Cana</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 04 · CALCULADORA ============ -->
+<section class="section calc" id="calculadora" data-screen-label="04 Calculadora">
+  <div class="wrap">
+    <span class="eyebrow reveal">Calculadora de inversión</span>
+    <h2 class="title reveal d1" style="margin-top:22px">Cuánto genera<br>tu <em>inversión.</em></h2>
+    <div class="calc-panel reveal d2">
+      <div class="toggle-col">
+        <div class="tlabel">Elige tu unidad</div>
+        <div class="toggles" id="toggles">
+          <button class="tg active" data-unit="0"><span class="tname">1 Habitación</span><span class="tprice">$179K</span></button>
+          <button class="tg" data-unit="1"><span class="tname">2 Habitaciones</span><span class="tprice">$356K</span></button>
+          <button class="tg" data-unit="2"><span class="tname">3 Habitaciones</span><span class="tprice">$530K</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="calc-conservative-badge">Escenario conservador · ocupación del 50%</div>
+        <div class="out-grid">
+          <div class="oc"><div class="ocl">Precio de compra</div><div class="ocv" id="o-price">$179,000</div><div class="ocsub">USD · Fase 3 · todo incluido</div></div>
+          <div class="oc hl"><div class="ocl">ROI anual · 6% mínimo estimado</div><div class="ocv" id="o-roi">$10,740</div><div class="ocsub">USD por año · escenario base</div></div>
+          <!-- locked cells -->
+          <div class="oc oc-locked" id="lock-month">
+            <div class="ocl">Ingreso mensual estimado</div>
+            <div class="ocv lock-blur" id="o-month">$895</div>
+            <div class="ocsub">USD promedio / mes</div>
+            <div class="lock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          </div>
+          <div class="oc oc-locked" id="lock-five">
+            <div class="ocl">Retorno acumulado · 5 años</div>
+            <div class="ocv lock-blur" id="o-five">$53,700</div>
+            <div class="ocsub">USD · solo en rentas</div>
+            <div class="lock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          </div>
+        </div>
+
+        <!-- gate form -->
+        <div class="calc-gate" id="calcGate">
+          <p class="gate-text">Déjanos tu nombre y WhatsApp para ver la proyección completa. Te la enviamos también al chat.</p>
+          <form class="gate-form" id="gateForm" onsubmit="revealCalc(event)">
+            <input class="gate-input" type="text" id="g-name" placeholder="Tu nombre" required autocomplete="name">
+            <div class="gate-phone">
+              <span class="gate-flag">🇩🇴</span>
+              <input class="gate-input" type="tel" id="g-phone" placeholder="WhatsApp (ej. 809-555-0000)" required autocomplete="tel">
+            </div>
+            <button class="btn btn-gold gate-btn" type="submit">Ver proyección completa <span class="arr">→</span></button>
+          </form>
+        </div>
+
+        <!-- post-reveal CTA -->
+        <div class="calc-revealed" id="calcRevealed" style="display:none">
+          <p class="calc-foot">Proyección basada en escenario conservador con 50% de ocupación. Proyectos comparables de Aston en la región registran ocupaciones superiores; el retorno real puede ser significativamente mayor. No constituye una garantía de rendimiento. Beneficios fiscales CONFOTUR aplicables.</p>
+          <div class="revealed-cta">
+            <p class="revealed-msg">Estos son tus números en escenario conservador. En una llamada de 30 minutos te mostramos el escenario real con datos de ocupación actuales.</p>
+            <a class="btn btn-gold" href="https://wa.me/+10000000000" target="_blank" rel="noopener" id="revealWaBtn">Agendar llamada gratuita <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDA · ARQUITECTURA ============ -->
+<section class="band" data-screen-label="Banda Arquitectura">
+  <div class="band-bg" data-parallax><img src="images/facade.jpg" alt="Fachada de las residencias Poseidonia con arcos de piedra y palmeras"></div>
+  <div class="band-scrim"></div>
+  <div class="band-inner">
+    <span class="eyebrow">Cana Bay · Punta Cana</span>
+    <p class="band-q">Arquitectura que no existe<br>en otro lugar del Caribe.<br><em>Inversión que crece con la zona.</em></p>
+  </div>
+</section>
+
+<!-- ============ 05 · AMENIDADES ============ -->
+<section class="section amen" id="amenidades" data-screen-label="05 Amenidades">
+  <div class="wrap">
+    <span class="eyebrow reveal">Lo que incluye tu inversión</span>
+    <h2 class="title reveal d1" style="margin-top:22px;max-width:18ch">El estilo de vida<br>que <em>impulsa el retorno.</em></h2>
+    <div class="amen-grid">
+      <div class="acard reveal"><span class="anum">01</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 17c2 0 2-1.5 4-1.5S10 17 12 17s2-1.5 4-1.5S18 17 20 17M2 21c2 0 2-1.5 4-1.5S10 21 12 21s2-1.5 4-1.5S18 21 20 21M7 13V5a2 2 0 0 1 4 0M14 13V5a2 2 0 0 1 4 0"/></svg></div><h3>Piscina de 830m</h3><p>La piscina canal más larga de Punta Cana recorre todo el proyecto. Diferenciador que eleva la ocupación y la tarifa hotelera.</p></div>
+      <div class="acard reveal d1"><span class="anum">02</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3v18M3 12a9 7 0 0 1 18 0z"/><path d="M12 21l-3-2M12 21l3-2"/></svg></div><h3>Beach Club Exclusivo</h3><p>11,000 m² de playa privada con piscina infinity y servicio de primera. Acceso incluido para propietarios en Arena Gorda, Punta Cana.</p></div>
+      <div class="acard reveal d2"><span class="anum">03</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 21V4l11 3-11 3M7 21h-2"/></svg></div><h3>Golf Hard Rock</h3><p>Campo de 18 hoyos diseñado por Nicklaus (7,253 yardas) dentro del mismo complejo. El plus de experiencia que atrae huéspedes de alto poder adquisitivo.</p></div>
+      <div class="acard reveal"><span class="anum">04</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></div><h3>Casino Hard Rock</h3><p>4,459 m² de entretenimiento premium: 440 máquinas y 25 mesas. Un imán de visitantes que mantiene el complejo activo los 365 días del año.</p></div>
+      <div class="acard reveal d1"><span class="anum">05</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21c5-3 8-6 8-10a4 4 0 0 0-8-1 4 4 0 0 0-8 1c0 4 3 7 8 10z"/></svg></div><h3>Spa &amp; Wellness</h3><p>Termas inspiradas en los baños romanos, circuito de agua y rituales de bienestar. El tipo de amenidad que justifica tarifas hoteleras premium.</p></div>
+      <div class="acard reveal d2"><span class="anum">06</span><div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 14a8 8 0 1 1-9.5-9 6 6 0 0 0 9.5 9z"/></svg></div><h3>ORO Nightclub</h3><p>El club más exclusivo de República Dominicana (1,000 personas · 33 VIPs). Vida nocturna de autor que convierte a Cana Bay en destino, no solo en alojamiento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA · GALERÍA ============ -->
+<section class="section gallery" id="experiencia" data-screen-label="Experiencia">
+  <div class="wrap">
+    <span class="eyebrow reveal">Poseidonia por dentro</span>
+    <h2 class="title reveal d1" style="margin-top:22px">Un concepto que no<br>existe en el <em>Caribe.</em></h2>
+    <p class="intro lead reveal d2">Columnas corintias, piedra natural y esculturas clásicas conviven con confort contemporáneo. Poseidonia no compite con otros proyectos de Punta Cana. Está en una categoría propia. Eso se refleja en las tarifas y en la ocupación.</p>
+    <div class="gal-grid">
+      <figure class="gal par-img reveal"><img src="images/lobby-bar.jpg" alt="Lobby bar con esculturas clásicas y lámpara escultórica"><figcaption><b>El Lobby Bar</b><span>Lounge entre columnas y esculturas</span></figcaption></figure>
+      <figure class="gal par-img reveal d1"><img src="images/restaurant.jpg" alt="Restaurante con techo artesonado, arcos y cariátide"><figcaption><b>Gastronomía de Autor</b><span>Cocina mediterránea · reservas con meses de anticipación</span></figcaption></figure>
+      <figure class="gal par-img reveal d2"><img src="images/rooftop-lounge.jpg" alt="Rooftop lounge con columnas y vista a la piscina al atardecer"><figcaption><b>El Rooftop</b><span>Atardeceres únicos sobre Cana Bay</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · POR QUÉ AHORA ============ -->
+<section class="section ahora" id="ahora" data-screen-label="06 Por que ahora">
+  <div class="wrap">
+    <span class="eyebrow reveal">Por qué entrar en Fase 3</span>
+    <h2 class="title reveal d1" style="margin-top:22px">El precio de hoy<br>no volverá a <em>repetirse.</em></h2>
+    <div class="phasebar reveal d2">
+      <div class="phase-track">
+        <div class="pstep done"><div class="bar"><i></i></div><div class="pmeta"><span class="pname">Fase 1</span><span class="pstat">Agotada</span></div><div class="pdesc">Vendida al 100%. Precio más bajo ya no disponible</div></div>
+        <div class="pstep done"><div class="bar"><i></i></div><div class="pmeta"><span class="pname">Fase 2</span><span class="pstat">Casi agotada</span></div><div class="pdesc">Inventario final · últimas unidades disponibles</div></div>
+        <div class="pstep live"><div class="bar"><i></i></div><div class="pmeta"><span class="pname">Fase 3</span><span class="pstat">Abierta ahora</span></div><div class="pdesc">Precios de lanzamiento · ventana abierta por tiempo limitado</div></div>
+      </div>
+    </div>
+    <div class="ahora-cta reveal d3">
+      <a class="btn btn-gold" style="background:var(--azul-noche);color:var(--crema);border-color:var(--azul-noche)" href="https://wa.me/+10000000000" target="_blank" rel="noopener">Asegurar mi precio de Fase 3 <span class="arr">→</span></a>
+      <span class="urg">Fase 4 saldrá a precio mayor · el inventario actual no esperará</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · POR QUÉ CONFIAR ============ -->
+<section class="section confiar" id="confianza" data-screen-label="07 Confianza">
+  <div class="wrap">
+    <span class="eyebrow reveal">Por qué confiar</span>
+    <h2 class="title reveal d1" style="margin-top:22px">Dos nombres que<br>respaldan cada <em>número.</em></h2>
+    <div class="trust-grid">
+      <div class="tcard reveal"><div class="tkpi">+500</div><h4>Noval Properties</h4><p>Unidades ya entregadas en Cana Bay. Desarrollador con historial probado de cumplimiento en el mismo complejo. No es un nombre nuevo en la zona.</p></div>
+      <div class="tcard reveal d1"><div class="tkpi">350+</div><h4>Aston · Archipelago</h4><p>Propiedades operativas en 35+ países. La mayor empresa de gestión hotelera privada del sudeste asiático. Sus números de ocupación respaldan el ROI proyectado.</p></div>
+      <div class="tcard reveal d2"><div class="tkpi">15</div><h4>CONFOTUR</h4><p>Años de exención fiscal para tu inversión. Sin impuesto de transferencia en la compra, sin IPI durante el periodo de incentivo. Un ahorro real desde el primer día.</p></div>
+      <div class="tcard reveal d3"><div class="tkpi">$500M</div><h4>Cana Bay</h4><p>Inversión activa de Moon Palace en la misma zona. Cuando Moon Palace apuesta medio millardo de dólares en un destino, el mercado lo sabe. Tu inversión se aprecia con el área.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · FAQ ============ -->
+<section class="section faq" id="faq" data-screen-label="08 FAQ">
+  <div class="wrap">
+    <span class="eyebrow reveal">Preguntas frecuentes</span>
+    <h2 class="title reveal d1" style="margin-top:22px">Las dudas que<br>merece <em>respuesta.</em></h2>
+    <div class="faq-list reveal d2">
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Es esto un tiempo compartido?</span><span class="qi"></span></button><div class="faq-a"><p>No. Son dos modelos completamente distintos. En un tiempo compartido pagas por el derecho a usar una propiedad durante unas semanas al año, pero nunca eres el dueño. Aquí compras el apartamento: queda escriturado a tu nombre, puedes venderlo, heredarlo o transferirlo cuando quieras. Eres el propietario pleno del inmueble. Lo único que delega Aston es la operación hotelera cuando no lo estás usando, lo que te genera ingresos en dólares en lugar de dejar el apartamento vacío.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Ese 6% de ROI está garantizado?</span><span class="qi"></span></button><div class="faq-a"><p>El 6% es el escenario conservador, calculado con una ocupación del 50%, por debajo del promedio real que registran propiedades comparables de Aston en la región. Con una ocupación del 65-75% (lo habitual en destinos maduros como Punta Cana), el retorno es superior. Tenemos los documentos de rentabilidad por tipología para que los revises antes de tomar cualquier decisión.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿El proyecto va a entregarse?</span><span class="qi"></span></button><div class="faq-a"><p>Noval Properties lleva más de 500 unidades entregadas en Cana Bay: Cana Pearl, Coral Bay, Coral Bay II, Cana Cove y Riviera Bay, todas en el mismo complejo. La construcción de Poseidonia inició en junio de 2025. No es un desarrollador debutante ni un proyecto sobre papel: tiene historial documentado en la misma dirección donde estás invirtiendo.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Cómo funciona el modelo condo-hotel?</span><span class="qi"></span></button><div class="faq-a"><p>Compras una residencia amueblada y firmas el acuerdo de gestión con Aston. Ellos la operan como unidad hotelera cuando no la usas: cobros, limpieza, mantenimiento, relación con el huésped. Tú decides cuántas semanas al año la usas personalmente; el resto del tiempo trabaja para ti. No hay inquilinos, no hay problemas: solo ingresos.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Pueden comprar extranjeros?</span><span class="qi"></span></button><div class="faq-a"><p>Sí. República Dominicana garantiza a los extranjeros exactamente los mismos derechos de propiedad que a los nacionales. No necesitas residencia, ni socio local, ni trámites especiales. El proceso puede completarse 100% de forma remota, con acompañamiento legal desde la primera firma.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Qué beneficios fiscales da CONFOTUR?</span><span class="qi"></span></button><div class="faq-a"><p>La Ley CONFOTUR otorga a proyectos turísticos certificados hasta 15 años de exención fiscal: cero impuesto de transferencia inmobiliaria al momento de la compra y cero impuesto al patrimonio (IPI) durante el periodo de incentivo. Para una inversión de $179,000 USD, eso representa un ahorro inmediato y sostenido que incrementa el retorno neto real de tu capital.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span class="qt">¿Puedo vender la unidad cuando quiera?</span><span class="qi"></span></button><div class="faq-a"><p>Sí. La unidad es de tu propiedad y puedes venderla, heredarla o transferirla en cualquier momento. Al contar con un operador hotelero internacional y estar dentro de Cana Bay, el polo turístico de mayor crecimiento en RD, tiene mayor liquidez que un apartamento residencial tradicional. Los compradores de reventas buscan exactamente este tipo de activo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · CIERRE ============ -->
+<section class="section cierre" data-screen-label="09 Cierre">
+  <div class="ring"></div><div class="ring r2"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="nxp-mark reveal" data-logo></span>
+    <h2 class="title reveal d1">Tu capital merece<br>trabajar más <em>inteligente.</em></h2>
+    <p class="sub reveal d2">En 30 minutos te mostramos los números reales por tipología, resolvemos cada duda y te explicamos el proceso completo. Sin presión. Sin compromiso.</p>
+    <div class="cierre-cta reveal d3">
+      <a class="btn btn-gold" href="https://wa.me/+10000000000" target="_blank" rel="noopener">Quiero ver los números <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="https://wa.me/+10000000000" target="_blank" rel="noopener">Agendar consulta gratuita</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-brand">NEXPAR</div>
+    <div class="foot-sub">Boutique Real Estate Advisors · EST. 2025</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1s-.7.9-.9 1.1-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5s0-.4 0-.5c0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3 2.1 3.2 5 4.5c.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3s-.2-.2-.5-.4z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3zM9 9h2.9v1.6h.04c.4-.75 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V21h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+    </div>
+    <p class="legal">Las imágenes son representaciones artísticas con fines ilustrativos y pueden variar respecto al producto final. Las proyecciones de rentabilidad se basan en un escenario conservador de 50% de ocupación y no constituyen una garantía de rendimiento. Los retornos reales pueden ser superiores. Esta página no representa una oferta de venta de valores. NEXPAR actúa como asesor inmobiliario independiente autorizado. © 2026 NEXPAR · Boutique Real Estate Advisors.</p>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a href="https://wa.me/+10000000000" target="_blank" rel="noopener">Ver mi plan de inversión <span>→</span></a>
+</div>
+
+<a class="wa" href="https://wa.me/+10000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.5 14.4c-.3.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.2.6.9 2 .9 2.2s.1.3 0 .5-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.4 0 .6-.1s.7-.9.9-1.1.4-.2.7-.1 1.6.7 1.9.9.5.3.5.4.1.7-.2 1.4z"/></svg>
+</a>
+
+<script>
+/* ---------- logo injection ---------- */
+const LOGO = `<svg viewBox="0 0 200 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="58" rx="95" ry="50" stroke="currentColor" stroke-width="1.1"/>
+  <path d="M74 51 a26 26 0 0 1 52 0" stroke="currentColor" stroke-width="1.1" fill="none"/>
+  <circle cx="100" cy="30" r="2.1" fill="currentColor"/>
+  <text x="100" y="80" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="38" letter-spacing="3" fill="currentColor">NXP</text>
+</svg>`;
+document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=LOGO);
+
+/* ---------- sticky nav ---------- */
+const hdr=document.getElementById('hdr');
+const mcta=document.getElementById('mcta');
+const onScroll=()=>{
+  hdr.classList.toggle('scrolled',window.scrollY>60);
+  if(mcta) mcta.classList.toggle('show',window.scrollY>window.innerHeight*0.85);
+};
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- mobile menu ---------- */
+const tgl=document.getElementById('navToggle'),mm=document.getElementById('mobileMenu');
+tgl.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+/* ---------- parallax hero ---------- */
+const heroBg=document.getElementById('heroBg');
+let ticking=false;
+const parBands=[...document.querySelectorAll('[data-parallax]')];
+window.addEventListener('scroll',()=>{
+  if(!ticking){requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    if(y<window.innerHeight*1.2) heroBg.style.transform='translateY('+(y*0.28)+'px)';
+    parBands.forEach(el=>{
+      const r=el.parentElement.getBoundingClientRect();
+      if(r.bottom>0&&r.top<window.innerHeight){
+        const off=(r.top+r.height/2-window.innerHeight/2);
+        el.style.transform='translateY('+(off*-0.12)+'px)';
+      }
+    });
+    ticking=false;
+  });ticking=true;}
+},{passive:true});
+
+/* ---------- reveal observer ---------- */
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+},{threshold:0.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ---------- count up ---------- */
+const fmt=n=>n.toLocaleString('en-US');
+const countObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+    const dur=1500,t0=performance.now();
+    const tick=now=>{
+      const p=Math.min((now-t0)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      const val=Math.round(target*eased);
+      el.innerHTML=pre+fmt(val)+(suf?'<span class="u">'+suf+'</span>':'');
+      if(p<1)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    countObs.unobserve(el);
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
+
+/* ---------- phase bar trigger ---------- */
+const phaseObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.pstep').forEach((s,i)=>{
+    setTimeout(()=>{const bar=s.querySelector('i');bar.style.width=getComputedStyle(bar).width;},i*200);
+  });phaseObs.unobserve(e.target);}});
+},{threshold:0.3});
+document.querySelectorAll('.phasebar').forEach(el=>phaseObs.observe(el));
+
+/* ---------- ROI calculator ---------- */
+const UNITS=[
+  {price:179000,name:'1 Habitación'},
+  {price:356000,name:'2 Habitaciones'},
+  {price:530000,name:'3 Habitaciones'}
+];
+const RATE=0.06;
+const oPrice=document.getElementById('o-price'),oRoi=document.getElementById('o-roi'),
+      oMonth=document.getElementById('o-month'),oFive=document.getElementById('o-five');
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function animVal(el,to){
+  const from=parseFloat((el.dataset.v||'0'));
+  const dur=650,t0=performance.now();
+  const tick=now=>{
+    const p=Math.min((now-t0)/dur,1),eased=1-Math.pow(1-p,3);
+    const val=from+(to-from)*eased;
+    el.textContent=money(val);
+    if(p<1)requestAnimationFrame(tick);else el.dataset.v=to;
+  };
+  requestAnimationFrame(tick);
+}
+function setUnit(i){
+  const u=UNITS[i],roi=u.price*RATE;
+  animVal(oPrice,u.price);animVal(oRoi,roi);animVal(oMonth,roi/12);animVal(oFive,roi*5);
+}
+const toggles=document.querySelectorAll('.tg');
+toggles.forEach(t=>t.addEventListener('click',()=>{
+  toggles.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  setUnit(+t.dataset.unit);
+}));
+oPrice.dataset.v=179000;oRoi.dataset.v=10740;oMonth.dataset.v=895;oFive.dataset.v=53700;
+
+/* ---------- calculator gate ---------- */
+function revealCalc(e){
+  e.preventDefault();
+  const name = document.getElementById('g-name').value.trim();
+  const phone = document.getElementById('g-phone').value.trim();
+
+  // unlock cells
+  document.getElementById('lock-month').classList.add('unlocked');
+  document.getElementById('lock-five').classList.add('unlocked');
+
+  // hide gate, show revealed CTA
+  document.getElementById('calcGate').style.display = 'none';
+  const rev = document.getElementById('calcRevealed');
+  rev.style.display = 'block';
+  rev.style.opacity = '0';
+  rev.style.transform = 'translateY(16px)';
+  requestAnimationFrame(()=>{
+    rev.style.transition = 'opacity .6s ease, transform .6s ease';
+    rev.style.opacity = '1';
+    rev.style.transform = 'none';
+  });
+
+  // build WhatsApp link with pre-filled message
+  const unit = document.querySelector('.tg.active .tname').textContent;
+  const roi  = document.getElementById('o-roi').textContent;
+  const five = document.getElementById('o-five').textContent;
+  const msg  = `Hola, soy ${name}. Vi la calculadora de Poseidonia Residences en la página de NEXPAR. Para una unidad de ${unit} el ROI estimado es ${roi}/año y ${five} en 5 años. Me gustaría agendar una llamada para ver los números reales.`;
+  document.getElementById('revealWaBtn').href = `https://wa.me/+10000000000?text=${encodeURIComponent(msg)}`;
+}
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+</script>
+</body>
+</html>
